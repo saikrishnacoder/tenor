@@ -1,13 +1,13 @@
-# ReqTrace architecture
+# Tenor architecture
 
-These views describe the planned application. Section 8.1 of the Build Guide governs migration columns. The ER view highlights relationships and selected fields.
+These views describe the planned application. The current backend exposes a health endpoint and defines the initial user, project, membership, and stakeholder models. Section 8.1 of the Build Guide governs migration columns. The ER view highlights relationships and selected fields.
 
 ## Business view
 
 ```mermaid
 %%{init: {"theme": "neutral"}}%%
 flowchart LR
-    Client["Client"] -->|"Describes needs and requests changes"| Workspace["ReqTrace workspace"]
+    Client["Client"] -->|"Describes needs and requests changes"| Workspace["Tenor workspace"]
     Team["Project team"] -->|"Clarifies requirements and checks change effects"| Workspace
     Approver["Project approver"] -->|"Approves plans and changes"| Workspace
     Workspace -->|"Asks for suggestions"| Assistant["External assistant"]
@@ -27,7 +27,7 @@ flowchart LR
     API -->|"HTTPS with JSON via ai/client.py"| LLM["External LLM provider"]
 ```
 
-People use ReqTrace through the React app in their browser. FastAPI checks who is making each request and what they can do in that project. Only the API connects to PostgreSQL, and only its AI client calls the model provider.
+People use Tenor through the React app in their browser. FastAPI checks who is making each request and what they can do in that project. Only the API connects to PostgreSQL, and only its AI client calls the model provider.
 
 ## Engineering view
 
@@ -178,7 +178,7 @@ sequenceDiagram
     end
 ```
 
-ReqTrace follows the links already recorded in the project to find affected items. AI can suggest additional effects for human review. Approval creates new requirement versions and a new baseline while preserving the earlier baseline.
+Tenor follows the links already recorded in the project to find affected items. AI can suggest additional effects for human review. Approval creates new requirement versions and a new baseline while preserving the earlier baseline.
 
 ## Data model
 
